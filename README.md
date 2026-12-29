@@ -4,7 +4,7 @@
 
 A small catalogue of web development books, with an AI assistant that runs on the visitor's own AI account, built with TensorPass.
 
-**Live demo:** ADD_YOUR_NETLIFY_URL
+**Live demo:** (https://tensorpass-practice-bookstore.netlify.app/)
 
 ## Features
 
