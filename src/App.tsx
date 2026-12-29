@@ -10,24 +10,36 @@ export default function App() {
 
   return (
     <main>
-      <h1>Bookstore</h1>
+      <h1>Dev Bookshelf</h1>
       <ConnectButton />
-      <label>
-        Search books{' '}
-        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
-      </label>
+      <input
+        className="search"
+        type="search"
+        aria-label="Search books"
+        placeholder="Search by title, author or topic"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+      />
 
       {results.length === 0 ? (
         <p>No books match. Try a topic such as JavaScript.</p>
       ) : (
-        <ul>
+        <ul className="shelf">
           {results.map((book) => (
-            <li key={book.id}>
-              <strong>{book.title}</strong> by {book.author} ({book.level})
+            <li key={book.id} data-topic={book.topic}>
+              <a
+                href={`https://openlibrary.org/search?q=${encodeURIComponent(book.title)}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <strong>{book.title}</strong>
+                {book.author}, {book.level}
+              </a>
             </li>
           ))}
         </ul>
       )}
+      <p className="hint">Ask about these books. You may need to sign in to an AI account first.</p>
       <AiChatInline
         system="You are a bookstore assistant. Always call search_books before recommending. Recommend only books it returns. If none match, say so."
         tools={bookTools}
