@@ -1,75 +1,56 @@
-# React + TypeScript + Vite
+# Dev Bookshelf
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[![Netlify Status](https://api.netlify.com/api/v1/badges/fc8cdf67-8357-4bbe-825a-0214b4490bfe/deploy-status)](https://app.netlify.com/projects/tensorpass-practice-bookstore/deploys)
 
-Currently, two official plugins are available:
+A small catalogue of web development books, with an AI assistant that runs on the visitor's own AI account, built with TensorPass.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live demo:** ADD_YOUR_NETLIFY_URL
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Search by title, author, topic or level
+- Each book links to a title search on Open Library
+- A chat assistant that searches the catalogue before recommending books
 
-## Expanding the ESLint configuration
+## Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+React, TypeScript, Vite, TensorPass AI Connect, Netlify
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## How the assistant works
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+The visitor's model calls a `search_books` tool that runs in the browser. The tool uses the same `searchBooks` function as the search bar, so both read one catalogue. No separate backend or AI provider key is needed for this project.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Run it locally
 
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Create `.env.local`:
 
 ```
+VITE_TENSORPASS_SITE_KEY=your_site_key
+```
+
+Then run `npm run dev`. To deploy, set the same variable in Netlify before building.
+
+![site overview](/src/assets/Screenshot%202026-12-29%20150129.png)
+![site overview](/src/assets/Screenshot%202026-12-29%20150212.png)
+
+
+## Manual tests
+
+| Question | Expected | Result on live site |
+| --- | --- | --- |
+| Recommend a beginner JavaScript book | Only beginner JavaScript books from the catalogue | NOT RECORDED |
+| Do you have a Python book? | Says there is none | NOT RECORDED |
+| Do you have a Rust book? | Says there is none | NOT RECORDED |
+
+## Limitations
+
+- Visitors may need to sign in to an AI account before the assistant answers questions
+- The system prompt reduces invented recommendations but cannot guarantee it
+- The catalogue is small and hard-coded, and the levels are my own rough labels
+- This is not a shop, there are no prices or checkout. Its a developer bookshelf
+
+Author: Blessing Dawodu

@@ -11,8 +11,8 @@ const client = new AiConnect({ siteKey: import.meta.env.VITE_TENSORPASS_SITE_KEY
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-   <AiConnectProvider client={client}>
-  <App />
-</AiConnectProvider>
+    <AiConnectProvider client={client}>
+      <App />
+    </AiConnectProvider>
   </StrictMode>,
 )
