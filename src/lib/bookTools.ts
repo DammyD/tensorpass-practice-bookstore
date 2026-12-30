@@ -4,7 +4,7 @@ import { searchBooks } from './searchBooks';
 const definitions: ToolDefinition[] = [
   {
     name: 'search_books',
-    description: 'Search the store catalogue. Call with no arguments to list every book.',
+    description: 'Search the book catalogue by title, author or topic. The query "JS" is accepted as an alias for "JavaScript". Use the level parameter to filter by beginner or intermediate. Call with no arguments to list all books.',
     inputSchema: {
       type: 'object',
       properties: {
