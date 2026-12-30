@@ -40,11 +40,14 @@ Then run `npm run dev`. To deploy, set the same variable in Netlify before build
 
 ## Manual tests
 
-| Question | Expected | Result on live site | Status |
-| --- | --- | --- |
-| Recommend a beginner JavaScript book | Only beginner JavaScript books from the catalogue | Returned three beginner-friendly JavaScript books available in the catalogue. | Pass |
-| Do you have a Python book? | Says there is none | Assistant checked the catalogue and explained that no Python books were available. | Pass |
-| Do you have a Rust book? | Says there is none | Assistant checked the catalogue and explained that no Rust books were available. | Pass |
+The application was tested on the live deployment
+to verify catalogue search and AI assistant responses.
+
+| Test Case | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| Beginner JavaScript recommendation | Return beginner JavaScript books from the catalogue | Returned three beginner-friendly JavaScript books available in the catalogue | PASS |
+| Python book availability | Inform the user when no Python books are available | Assistant confirmed that no Python books were available | PASS |
+| Rust book availability | Inform the user when no Rust books are available | Assistant confirmed that no Rust books were available | PASS |
 
 ## Limitations
 
